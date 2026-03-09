@@ -1,0 +1,12 @@
+{
+  "build": {
+    "nixpacks": {
+      "buildImage": "node:18"
+    }
+  },
+  "deploy": {
+    "startCommand": "node server.js & npx wait-on http://localhost:5000/health",
+    "healthcheckPath": "/simple-health",
+    "healthcheckTimeout": 60
+  }
+}
